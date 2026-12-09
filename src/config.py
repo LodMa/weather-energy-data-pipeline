@@ -62,3 +62,39 @@ WEATHER_VARIABLES = [
 REQUEST_TIMEOUT = 30
 MAX_RETRIES = 3
 BACKOFF_FACTOR = 2
+
+# ==========================================
+# Configuration de la source RTE
+# ==========================================
+
+# Emplacement des fichiers sources
+INPUT_DIR = DATA_DIR / "input"
+
+# Fichier CSV source
+ENERGY_INPUT_FILE = INPUT_DIR / "rte_energy.csv"
+
+# Fichier Parquet de sortie
+ENERGY_OUTPUT_FILE = RAW_DIR / "energy.parquet"
+
+# Taille des lots de lecture
+CHUNK_SIZE = 100_000
+
+# Colonnes à récupérer
+ENERGY_COLUMNS = [
+    "Code INSEE région",
+    "Région",
+    "Nature",
+    "Date",
+    "Heure",
+    "Date - Heure",
+    "Consommation (MW)"
+]
+
+# Codes INSEE des régions étudiées
+REGION_CODES = {
+    11: "Île-de-France",
+    84: "Auvergne-Rhône-Alpes",
+    93: "Provence-Alpes-Côte d'Azur",
+    75: "Nouvelle-Aquitaine",
+    32: "Hauts-de-France"
+}
