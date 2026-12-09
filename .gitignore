@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# ==========================================
+# Weather Energy Data Pipeline
+# ==========================================
+
+# Données locales et données sensibles
+/data/
+
+# Journaux d'exécution
+/logs/
+
+# Apache Airflow
+/airflow/
+venv_airflow/
+
+# Fichiers contenant des secrets
+.env.*
+!.env.example
+
+# Rapports générés automatiquement
+/reports/generated/
