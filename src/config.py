@@ -98,3 +98,50 @@ REGION_CODES = {
     75: "Nouvelle-Aquitaine",
     32: "Hauts-de-France"
 }
+
+# ==========================================
+# Configuration des compteurs individuels
+# ==========================================
+
+PRIVATE_DIR = DATA_DIR / "private"
+
+METERS_INPUT_FILE = (
+    INPUT_DIR / "compteurs_individuels.csv"
+)
+
+METERS_OUTPUT_FILE = (
+    PRIVATE_DIR / "meters.parquet"
+)
+
+METERS_COLUMNS = [
+    "compteur_id",
+    "nom",
+    "prenom",
+    "adresse",
+    "code_postal",
+    "ville",
+    "email",
+    "telephone",
+    "chauffage",
+    "date",
+    "conso_kwh"
+]
+
+# Colonnes contenant des informations personnelles
+PERSONAL_COLUMNS = [
+    "compteur_id",
+    "nom",
+    "prenom",
+    "adresse",
+    "code_postal",
+    "ville",
+    "email",
+    "telephone"
+]
+
+# Colonnes à lire sous forme de texte
+METERS_DTYPES = {
+    "compteur_id": "string",
+    "code_postal": "string",
+    "telephone": "string"
+}
