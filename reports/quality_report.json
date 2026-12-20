@@ -1,0 +1,215 @@
+{
+    "execution_date": "2026-12-20T23:49:55.347671+00:00",
+    "datasets": [
+        {
+            "dataset": "weather",
+            "rows": 43800,
+            "success": true,
+            "statistics": {
+                "evaluated_expectations": 10,
+                "successful_expectations": 10,
+                "unsuccessful_expectations": 0,
+                "success_percent": 100.0
+            },
+            "checks": [
+                {
+                    "rule": "expect_table_row_count_to_be_between",
+                    "column": null,
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": null
+                },
+                {
+                    "rule": "expect_compound_columns_to_be_unique",
+                    "column": null,
+                    "columns": [
+                        "city",
+                        "time"
+                    ],
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_null",
+                    "column": "temperature_2m",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_null",
+                    "column": "relative_humidity_2m",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_be_between",
+                    "column": "relative_humidity_2m",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_be_between",
+                    "column": "precipitation",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_be_between",
+                    "column": "wind_speed_10m",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_be_between",
+                    "column": "shortwave_radiation",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_null",
+                    "column": "time",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_null",
+                    "column": "city",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                }
+            ]
+        },
+        {
+            "dataset": "energy",
+            "rows": 87600,
+            "success": false,
+            "statistics": {
+                "evaluated_expectations": 6,
+                "successful_expectations": 4,
+                "unsuccessful_expectations": 2,
+                "success_percent": 66.66666666666666
+            },
+            "checks": [
+                {
+                    "rule": "expect_table_row_count_to_be_between",
+                    "column": null,
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": null
+                },
+                {
+                    "rule": "expect_compound_columns_to_be_unique",
+                    "column": null,
+                    "columns": [
+                        "Code INSEE région",
+                        "timestamp_utc"
+                    ],
+                    "success": false,
+                    "unexpected_count": 20
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_null",
+                    "column": "Consommation (MW)",
+                    "columns": null,
+                    "success": false,
+                    "unexpected_count": 5
+                },
+                {
+                    "rule": "expect_column_values_to_be_between",
+                    "column": "Consommation (MW)",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_null",
+                    "column": "Code INSEE région",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_null",
+                    "column": "timestamp_utc",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                }
+            ]
+        },
+        {
+            "dataset": "meters",
+            "rows": 73243,
+            "success": false,
+            "statistics": {
+                "evaluated_expectations": 7,
+                "successful_expectations": 3,
+                "unsuccessful_expectations": 4,
+                "success_percent": 42.857142857142854
+            },
+            "checks": [
+                {
+                    "rule": "expect_table_row_count_to_be_between",
+                    "column": null,
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": null
+                },
+                {
+                    "rule": "expect_compound_columns_to_be_unique",
+                    "column": null,
+                    "columns": [
+                        "compteur_id",
+                        "date"
+                    ],
+                    "success": false,
+                    "unexpected_count": 630
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_null",
+                    "column": "compteur_id",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_null",
+                    "column": "date",
+                    "columns": null,
+                    "success": true,
+                    "unexpected_count": 0
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_null",
+                    "column": "conso_kwh",
+                    "columns": null,
+                    "success": false,
+                    "unexpected_count": 365
+                },
+                {
+                    "rule": "expect_column_values_to_be_between",
+                    "column": "conso_kwh",
+                    "columns": null,
+                    "success": false,
+                    "unexpected_count": 50
+                },
+                {
+                    "rule": "expect_column_values_to_not_be_in_set",
+                    "column": "conso_kwh",
+                    "columns": null,
+                    "success": false,
+                    "unexpected_count": 45
+                }
+            ]
+        }
+    ],
+    "global_success": false
+}
