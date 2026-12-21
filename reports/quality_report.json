@@ -1,5 +1,5 @@
 {
-    "execution_date": "2026-12-21T00:53:00.589884+00:00",
+    "execution_date": "2026-12-21T01:05:25.578449+00:00",
     "datasets": [
         {
             "dataset": "weather",
@@ -171,7 +171,7 @@
                         "date"
                     ],
                     "success": false,
-                    "unexpected_count": 630
+                    "unexpected_count": 486
                 },
                 {
                     "rule": "expect_column_values_to_not_be_null",

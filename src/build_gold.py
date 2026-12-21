@@ -16,7 +16,7 @@ from src.quality import validate_dataset
 
 
 # ==========================================
-# Configuration
+# Configuration du journal
 # ==========================================
 
 logging.basicConfig(
@@ -26,6 +26,10 @@ logging.basicConfig(
 
 log = logging.getLogger("build_gold")
 
+
+# ==========================================
+# Configuration des chemins
+# ==========================================
 
 WEATHER_FILE = SILVER_DIR / "weather_clean.parquet"
 
@@ -96,7 +100,7 @@ def aggregate_energy(df):
         )
     )
 
-    # Conservation des heures complètes uniquement
+    # Conservation des heures complètes
     incomplete = hourly["measurements"] != 2
 
     log.info(
@@ -127,6 +131,7 @@ def merge_weather_energy(weather, energy):
         utc=True
     )
 
+    # Vérification de l'unicité des observations
     if weather.duplicated(
         subset=["region", "timestamp_utc"]
     ).any():
@@ -136,7 +141,7 @@ def merge_weather_energy(weather, energy):
             "pour une même région et une même heure"
         )
 
-    # Jointure sur région et horodatage
+    # Jointure sur la région et l'horodatage
     df = weather.merge(
         energy,
         on=[
@@ -166,24 +171,30 @@ def merge_weather_energy(weather, energy):
 
 
 # ==========================================
-# Création de variables temporelles
+# Création des variables temporelles
 # ==========================================
 
 def add_time_features(df):
 
     df = df.copy()
 
-    # Heure française pour les variables calendaires
+    # Conversion en heure française
+    # pour les variables calendaires
     local_time = df["timestamp_utc"].dt.tz_convert(
         "Europe/Paris"
     )
 
+    # Heure de la journée
     df["hour"] = local_time.dt.hour
 
-    df["day_of_week"] = local_time.dt.dayofweek
+    # Jour de la semaine
+    # 0 = lundi, 6 = dimanche
+    df["day_of_week"] = local_time.dt.day_of_week
 
+    # Mois de l'année
     df["month"] = local_time.dt.month
 
+    # Indicateur de week-end
     df["is_weekend"] = (
         df["day_of_week"] >= 5
     ).astype(int)
@@ -238,7 +249,7 @@ def gold_expectations():
         )
     ]
 
-    # Aucune valeur manquante dans les colonnes utiles
+    # Colonnes obligatoires
     required_columns = [
         "region_code",
         "region",
@@ -253,6 +264,7 @@ def gold_expectations():
         "is_weekend"
     ]
 
+    # Vérification des valeurs manquantes
     for column in required_columns:
 
         rules.append(
@@ -272,6 +284,7 @@ def run_gold():
 
     log.info("Démarrage de la couche Gold")
 
+    # Création des dossiers de sortie
     GOLD_DIR.mkdir(
         parents=True,
         exist_ok=True
@@ -291,21 +304,21 @@ def run_gold():
         ENERGY_FILE
     )
 
-    # Agrégation horaire
+    # Agrégation horaire de la consommation
     energy_hourly = aggregate_energy(
         energy
     )
 
-    # Jointure des sources
+    # Jointure météo-énergie
     gold = merge_weather_energy(
         weather,
         energy_hourly
     )
 
-    # Enrichissement temporel
+    # Enrichissement des données
     gold = add_time_features(gold)
 
-    # Sélection stricte des colonnes finales
+    # Sélection des colonnes finales autorisées
     gold = gold[
         [
             "timestamp_utc",
@@ -322,6 +335,7 @@ def run_gold():
         ]
     ]
 
+    # Tri chronologique
     gold = gold.sort_values(
         ["region", "timestamp_utc"]
     ).reset_index(drop=True)
@@ -333,7 +347,7 @@ def run_gold():
         gold_expectations()
     )
 
-    # Enregistrement du rapport final
+    # Enregistrement du rapport de qualité
     with QUALITY_REPORT.open(
         "w",
         encoding="utf-8"
@@ -347,7 +361,8 @@ def run_gold():
             default=str
         )
 
-    # Bloquer la publication si la qualité échoue
+    # Bloquer la production du nouveau dataset
+    # si les contrôles qualité échouent
     if not report["success"]:
 
         raise ValueError(
@@ -360,6 +375,10 @@ def run_gold():
         GOLD_FILE,
         index=False
     )
+
+    # ======================================
+    # Affichage des résultats
+    # ======================================
 
     print("\n--- Dimensions du dataset Gold ---")
 

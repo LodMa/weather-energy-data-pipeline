@@ -13,8 +13,11 @@ from great_expectations import expectations as gxe
 # ==========================================
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+
 RAW_DIR = ROOT_DIR / "data" / "raw"
+
 PRIVATE_DIR = ROOT_DIR / "data" / "private"
+
 REPORTS_DIR = ROOT_DIR / "reports"
 
 
@@ -111,7 +114,7 @@ def energy_expectations():
 
 
 # ==========================================
-# Règles de qualité compteurs
+# Règles de qualité compteurs individuels
 # ==========================================
 
 def meters_expectations():
@@ -178,14 +181,17 @@ def validate_dataset(df, name, rules):
 
     # Création de la suite de règles
     suite = context.suites.add(
-        gx.ExpectationSuite(name=f"{name}_suite")
+        gx.ExpectationSuite(
+            name=f"{name}_suite"
+        )
     )
 
     # Ajout des règles
     for rule in rules:
+
         suite.add_expectation(rule)
 
-    # Création de la validation
+    # Création de la définition de validation
     validation = context.validation_definitions.add(
         gx.ValidationDefinition(
             name=f"{name}_validation",
@@ -195,6 +201,7 @@ def validate_dataset(df, name, rules):
     )
 
     # Exécution des contrôles
+    # Sans exposition des valeurs individuelles
     results = validation.run(
         batch_parameters={"dataframe": df},
         result_format={
@@ -207,10 +214,12 @@ def validate_dataset(df, name, rules):
 
     print(f"\n--- Contrôles : {name} ---")
 
-    # Récupération des résultats et des règles associées
+    # Récupération des résultats et de leurs règles
     for result in results.results:
 
-        config = result.to_json_dict()["expectation_config"]
+        config = result.to_json_dict()[
+            "expectation_config"
+        ]
 
         kwargs = config["kwargs"]
 
@@ -219,7 +228,9 @@ def validate_dataset(df, name, rules):
             config.get("expectation_type")
         )
 
-        status = "OK" if result.success else "ECHEC"
+        status = (
+            "OK" if result.success else "ECHEC"
+        )
 
         unexpected_count = result.result.get(
             "unexpected_count"
@@ -243,7 +254,6 @@ def validate_dataset(df, name, rules):
             f"| Anomalies : {unexpected_count}"
         )
 
-    # Résumé de la validation
     return {
         "dataset": name,
         "rows": len(df),
@@ -254,13 +264,16 @@ def validate_dataset(df, name, rules):
 
 
 # ==========================================
-# Exécution des contrôles
+# Exécution des contrôles qualité
 # ==========================================
 
 def run_quality_checks():
 
     # Création du dossier des rapports
-    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    REPORTS_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     print("Démarrage des contrôles qualité")
 
@@ -274,7 +287,7 @@ def run_quality_checks():
         RAW_DIR / "energy.parquet"
     )
 
-    # Normalisation des dates en UTC
+    # Conversion des horodatages en UTC
     energy["timestamp_utc"] = pd.to_datetime(
         energy["Date - Heure"],
         format="ISO8601",
@@ -282,8 +295,8 @@ def run_quality_checks():
         errors="coerce"
     )
 
-    # Lecture limitée aux colonnes nécessaires
-    # Aucun nom, prénom, email ou adresse n'est chargé
+    # Lecture des seules colonnes nécessaires
+    # Aucun nom, prénom, email ou adresse
     meters = pd.read_parquet(
         PRIVATE_DIR / "meters.parquet",
         columns=[
@@ -293,15 +306,39 @@ def run_quality_checks():
         ]
     )
 
-    # Normalisation des formats de dates
-    meters["date"] = pd.to_datetime(
-        meters["date"],
-        format="mixed",
-        dayfirst=True,
+    # ======================================
+    # Normalisation explicite des dates
+    # ======================================
+
+    raw_dates = (
+        meters["date"]
+        .astype("string")
+        .str.strip()
+    )
+
+    # Format ISO : AAAA-MM-JJ
+    dates_iso = pd.to_datetime(
+        raw_dates,
+        format="%Y-%m-%d",
         errors="coerce"
     )
 
+    # Format français : JJ/MM/AAAA
+    dates_fr = pd.to_datetime(
+        raw_dates,
+        format="%d/%m/%Y",
+        errors="coerce"
+    )
+
+    # Combinaison des deux formats
+    meters["date"] = dates_iso.fillna(
+        dates_fr
+    )
+
+    # ======================================
     # Validation des trois sources
+    # ======================================
+
     reports = [
         validate_dataset(
             weather,
@@ -331,14 +368,21 @@ def run_quality_checks():
         "datasets": reports,
 
         "global_success": all(
-            item["success"] for item in reports
+            item["success"]
+            for item in reports
         )
     }
 
+    # ======================================
     # Sauvegarde du rapport JSON
+    # ======================================
+
     output = REPORTS_DIR / "quality_report.json"
 
-    with output.open("w", encoding="utf-8") as file:
+    with output.open(
+        "w",
+        encoding="utf-8"
+    ) as file:
 
         json.dump(
             report,
@@ -348,10 +392,14 @@ def run_quality_checks():
             default=str
         )
 
+    # ======================================
     # Affichage du résumé global
+    # ======================================
+
     print("\n--- Résumé global ---")
 
     total_checks = 0
+
     total_success = 0
 
     for item in reports:
@@ -367,6 +415,7 @@ def run_quality_checks():
         ]
 
         total_success += successful
+
         total_checks += evaluated
 
         percentage = (
@@ -386,7 +435,9 @@ def run_quality_checks():
         "contrôles réussis"
     )
 
-    print(f"\nRapport enregistré : {output}")
+    print(
+        f"\nRapport enregistré : {output}"
+    )
 
     return report
 

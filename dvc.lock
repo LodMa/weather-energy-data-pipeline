@@ -86,12 +86,12 @@ stages:
       size: 296066
     - path: src/quality.py
       hash: md5
-      md5: 3c4dda6fc26dbea55c489adbe7e5d903
-      size: 9013
+      md5: 80d31762c0a7f173ac86755472cc1d24
+      size: 9890
     outs:
     - path: reports/quality_report.json
       hash: md5
-      md5: 9a3b8853553ea139354ccc2886848262
+      md5: d5182ed276a2090fcb2457c297ccd4c3
       size: 7622
   pseudonymize_meters:
     cmd: python -m src.privacy
@@ -102,7 +102,7 @@ stages:
       size: 840078
     - path: reports/quality_report.json
       hash: md5
-      md5: 9a3b8853553ea139354ccc2886848262
+      md5: d5182ed276a2090fcb2457c297ccd4c3
       size: 7622
     - path: src/privacy.py
       hash: md5
@@ -166,16 +166,16 @@ stages:
       size: 319235
     - path: src/build_gold.py
       hash: md5
-      md5: e096bcf876fbc716424b09c658acc2d2
-      size: 8368
+      md5: c7dd78b9792a634df88fcea683337958
+      size: 8977
     - path: src/config.py
       hash: md5
       md5: b63304678ae5517a15c2001c8dd652d3
       size: 3006
     - path: src/quality.py
       hash: md5
-      md5: 3c4dda6fc26dbea55c489adbe7e5d903
-      size: 9013
+      md5: 80d31762c0a7f173ac86755472cc1d24
+      size: 9890
     outs:
     - path: data/gold/weather_energy.parquet
       hash: md5
