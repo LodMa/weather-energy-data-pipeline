@@ -1,0 +1,170 @@
+{
+    "dataset": "gold",
+    "rows": 43790,
+    "success": true,
+    "statistics": {
+        "evaluated_expectations": 22,
+        "successful_expectations": 22,
+        "unsuccessful_expectations": 0,
+        "success_percent": 100.0
+    },
+    "checks": [
+        {
+            "rule": "expect_table_row_count_to_be_between",
+            "column": null,
+            "columns": null,
+            "success": true,
+            "unexpected_count": null
+        },
+        {
+            "rule": "expect_compound_columns_to_be_unique",
+            "column": null,
+            "columns": [
+                "region",
+                "timestamp_utc"
+            ],
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_be_between",
+            "column": "consumption_mw",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "consumption_mw",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_be_between",
+            "column": "relative_humidity_2m",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "relative_humidity_2m",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_be_in_set",
+            "column": "measurements",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "measurements",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_be_between",
+            "column": "hour",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "hour",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_be_in_set",
+            "column": "is_weekend",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "is_weekend",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "region_code",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "region",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "city",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "timestamp_utc",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "temperature_2m",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "precipitation",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "wind_speed_10m",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "shortwave_radiation",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "day_of_week",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        },
+        {
+            "rule": "expect_column_values_to_not_be_null",
+            "column": "month",
+            "columns": null,
+            "success": true,
+            "unexpected_count": 0
+        }
+    ]
+}
