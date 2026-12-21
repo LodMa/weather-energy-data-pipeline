@@ -1,0 +1,81 @@
+stages:
+
+  collect_weather:
+    cmd: python -m src.collect_weather
+    deps:
+      - src/collect_weather.py
+      - src/config.py
+      - src/logger.py
+    outs:
+      - data/raw/weather.parquet
+
+  collect_energy:
+    cmd: python -m src.collect_energy
+    deps:
+      - src/collect_energy.py
+      - src/config.py
+      - src/logger.py
+      - data/input/rte_energy.csv
+    outs:
+      - data/raw/energy.parquet
+
+  collect_meters:
+    cmd: python -m src.collect_meters
+    deps:
+      - src/collect_meters.py
+      - src/config.py
+      - src/logger.py
+      - data/input/compteurs_individuels.csv
+    outs:
+      - data/private/meters.parquet:
+          cache: false
+
+  quality_checks:
+    cmd: python -m src.quality
+    deps:
+      - src/quality.py
+      - data/raw/weather.parquet
+      - data/raw/energy.parquet
+      - data/private/meters.parquet
+    outs:
+      - reports/quality_report.json:
+          cache: false
+
+  pseudonymize_meters:
+    cmd: python -m src.privacy
+    always_changed: true
+    deps:
+      - src/privacy.py
+      - data/private/meters.parquet
+      - reports/quality_report.json
+    outs:
+      - data/private/meters_pseudonymized.parquet:
+          cache: false
+
+  transform_silver:
+    cmd: python -m src.transform
+    deps:
+      - src/transform.py
+      - src/config.py
+      - src/privacy.py
+      - data/raw/weather.parquet
+      - data/raw/energy.parquet
+      - data/private/meters_pseudonymized.parquet
+    outs:
+      - data/silver/weather_clean.parquet
+      - data/silver/energy_clean.parquet
+      - data/private/meters_clean.parquet:
+          cache: false
+
+  build_gold:
+    cmd: python -m src.build_gold
+    deps:
+      - src/build_gold.py
+      - src/config.py
+      - src/quality.py
+      - data/silver/weather_clean.parquet
+      - data/silver/energy_clean.parquet
+    outs:
+      - data/gold/weather_energy.parquet
+      - reports/gold_quality_report.json:
+          cache: false
