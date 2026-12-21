@@ -1,0 +1,187 @@
+schema: '2.0'
+stages:
+  collect_weather:
+    cmd: python -m src.collect_weather
+    deps:
+    - path: src/collect_weather.py
+      hash: md5
+      md5: 8d8d875fbf553ba7af902fe5eb4fe49d
+      size: 7338
+    - path: src/config.py
+      hash: md5
+      md5: b63304678ae5517a15c2001c8dd652d3
+      size: 3006
+    - path: src/logger.py
+      hash: md5
+      md5: d8eacb99a7e1947e500f3857611de46d
+      size: 1168
+    outs:
+    - path: data/raw/weather.parquet
+      hash: md5
+      md5: c61b2250669958f41522f2f7f8bb2234
+      size: 296066
+  collect_energy:
+    cmd: python -m src.collect_energy
+    deps:
+    - path: data/input/rte_energy.csv
+      hash: md5
+      md5: 3ee6be54b3b79f3dbbe4bf996d3d8171
+      size: 464140426
+      isexec: true
+    - path: src/collect_energy.py
+      hash: md5
+      md5: 4eec5032d3e189396ebea50cc62f5702
+      size: 8112
+    - path: src/config.py
+      hash: md5
+      md5: b63304678ae5517a15c2001c8dd652d3
+      size: 3006
+    - path: src/logger.py
+      hash: md5
+      md5: d8eacb99a7e1947e500f3857611de46d
+      size: 1168
+    outs:
+    - path: data/raw/energy.parquet
+      hash: md5
+      md5: a79dcfd4e066ec72bb6241e4aa3eadfc
+      size: 478120
+  collect_meters:
+    cmd: python -m src.collect_meters
+    deps:
+    - path: data/input/compteurs_individuels.csv
+      hash: md5
+      md5: 21191209f4e9e2814c206105e7793f15
+      size: 10159533
+    - path: src/collect_meters.py
+      hash: md5
+      md5: 6cf165caaf7a431858b236ca77aea49c
+      size: 6591
+    - path: src/config.py
+      hash: md5
+      md5: b63304678ae5517a15c2001c8dd652d3
+      size: 3006
+    - path: src/logger.py
+      hash: md5
+      md5: d8eacb99a7e1947e500f3857611de46d
+      size: 1168
+    outs:
+    - path: data/private/meters.parquet
+      hash: md5
+      md5: 64d072167c157ace5f42b64e4fff4c58
+      size: 840078
+  quality_checks:
+    cmd: python -m src.quality
+    deps:
+    - path: data/private/meters.parquet
+      hash: md5
+      md5: 64d072167c157ace5f42b64e4fff4c58
+      size: 840078
+    - path: data/raw/energy.parquet
+      hash: md5
+      md5: a79dcfd4e066ec72bb6241e4aa3eadfc
+      size: 478120
+    - path: data/raw/weather.parquet
+      hash: md5
+      md5: c61b2250669958f41522f2f7f8bb2234
+      size: 296066
+    - path: src/quality.py
+      hash: md5
+      md5: 3c4dda6fc26dbea55c489adbe7e5d903
+      size: 9013
+    outs:
+    - path: reports/quality_report.json
+      hash: md5
+      md5: 9a3b8853553ea139354ccc2886848262
+      size: 7622
+  pseudonymize_meters:
+    cmd: python -m src.privacy
+    deps:
+    - path: data/private/meters.parquet
+      hash: md5
+      md5: 64d072167c157ace5f42b64e4fff4c58
+      size: 840078
+    - path: reports/quality_report.json
+      hash: md5
+      md5: 9a3b8853553ea139354ccc2886848262
+      size: 7622
+    - path: src/privacy.py
+      hash: md5
+      md5: 83ed2f4432e9411803020860329656c9
+      size: 5727
+    outs:
+    - path: data/private/meters_pseudonymized.parquet
+      hash: md5
+      md5: 6b37465559dcb610d2b01f85181edff5
+      size: 318603
+  transform_silver:
+    cmd: python -m src.transform
+    deps:
+    - path: data/private/meters_pseudonymized.parquet
+      hash: md5
+      md5: 6b37465559dcb610d2b01f85181edff5
+      size: 318603
+    - path: data/raw/energy.parquet
+      hash: md5
+      md5: a79dcfd4e066ec72bb6241e4aa3eadfc
+      size: 478120
+    - path: data/raw/weather.parquet
+      hash: md5
+      md5: c61b2250669958f41522f2f7f8bb2234
+      size: 296066
+    - path: src/config.py
+      hash: md5
+      md5: b63304678ae5517a15c2001c8dd652d3
+      size: 3006
+    - path: src/privacy.py
+      hash: md5
+      md5: 83ed2f4432e9411803020860329656c9
+      size: 5727
+    - path: src/transform.py
+      hash: md5
+      md5: f706f3b42e95b2a4113e8c77aabe4047
+      size: 9947
+    outs:
+    - path: data/private/meters_clean.parquet
+      hash: md5
+      md5: 54390ad4c59f402e9919964d817651f9
+      size: 171254
+    - path: data/silver/energy_clean.parquet
+      hash: md5
+      md5: 3837cab3115ba0684d45d872b0b7fc4e
+      size: 463977
+    - path: data/silver/weather_clean.parquet
+      hash: md5
+      md5: ca7479030580d39aca2c1816a7b6b5a0
+      size: 319235
+  build_gold:
+    cmd: python -m src.build_gold
+    deps:
+    - path: data/silver/energy_clean.parquet
+      hash: md5
+      md5: 3837cab3115ba0684d45d872b0b7fc4e
+      size: 463977
+    - path: data/silver/weather_clean.parquet
+      hash: md5
+      md5: ca7479030580d39aca2c1816a7b6b5a0
+      size: 319235
+    - path: src/build_gold.py
+      hash: md5
+      md5: e096bcf876fbc716424b09c658acc2d2
+      size: 8368
+    - path: src/config.py
+      hash: md5
+      md5: b63304678ae5517a15c2001c8dd652d3
+      size: 3006
+    - path: src/quality.py
+      hash: md5
+      md5: 3c4dda6fc26dbea55c489adbe7e5d903
+      size: 9013
+    outs:
+    - path: data/gold/weather_energy.parquet
+      hash: md5
+      md5: 0a688e06b0c8b1f10c595076782bc46d
+      size: 468628
+    - path: reports/gold_quality_report.json
+      hash: md5
+      md5: 1d987e6216e620aedcaf225bd898be8f
+      size: 4921
